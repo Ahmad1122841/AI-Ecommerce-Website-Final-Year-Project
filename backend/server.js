@@ -1,27 +1,39 @@
 import express from 'express'
 import cors from 'cors'
 import 'dotenv/config'
-import chatbotRoute from './routes/chatbot.js'   // 👈 add this
+import connectDB from './config/mongodb.js'
+import connectCloudinary from './config/cloudinary.js'
+import userRouter from './routes/userRoute.js'
+import productRouter from './routes/product.route.js'
+import cartRouter from './routes/cart.route.js'
+import orderRouter from './routes/order.route.js'
+import wishlistRouter from './routes/wishlist.route.js'
+// import chatRouter from './routes/chatRoute.js'
+import chatbot from './routes/chatbot.js'
+
 
 // App Config
 const app = express()
 const port = process.env.PORT || 4000
 
+// Database Connection
+connectDB()
+// connect cloudinary
+connectCloudinary()
+
 // middlewares
 app.use(express.json())
-app.use(
-  cors({
-    origin: "http://localhost:5173",
-    credentials: true,
-  })
-);
-
-// chatbot route
-app.use("/api/chatbot", chatbotRoute)   // 👈 add this
+app.use(cors())
 
 // api endpoints
-app.get('/', (req, res) => {
-    res.send("API Working")
-})
+app.use("/api/user", userRouter)
+app.use("/api/product", productRouter)
+app.use("/api/cart", cartRouter)
+app.use("/api/order", orderRouter)
+app.use('/api/wishlist', wishlistRouter)
+// app.use('/api/chat', chatRouter)
+app.use('/api/chatbot', chatbot)
 
-app.listen(port, () => console.log('Server started on PORT :' + port))
+app.listen(port,()=>{
+    console.log(`Server is running on port http://localhost:${port}`)
+})

@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import {Routes, Route} from 'react-router-dom'
 import Home from './pages/Home'
 import Collection from './pages/Collection'
@@ -12,10 +12,19 @@ import Orders from './pages/Orders'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import SearchBar from './components/SearchBar'
+import Wishlist from './pages/Wishlist'
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import { ShopContext } from './context/ShopContext'
+import Loader from './components/Loader'
 
 const App = () => {
+
+  const { loading } = useContext(ShopContext)
+
+  if (loading) {
+    return <Loader />
+  }
   return (
     <div className='px-4 sm:px-[5vw] md:px-[7vw] lg:px-[3vw]'>
       <ToastContainer />
@@ -31,6 +40,7 @@ const App = () => {
         <Route path='/login' element={<Login/>}/>
         <Route path='/place-order' element={<PlaceOrder/>}/>
         <Route path='/orders' element={<Orders/>}/>
+        <Route path='/wishlist' element={<Wishlist />} />
       </Routes>
       <Footer/>
     </div>

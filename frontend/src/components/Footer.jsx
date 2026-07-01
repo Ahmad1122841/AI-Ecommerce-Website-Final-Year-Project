@@ -21,7 +21,7 @@ const Footer = () => {
 
         {/* Logo + About */}
         <div>
-          <img src={assets.logo} className='mb-6 w-36' alt="Logo" />
+          <img src={assets.logo1} className='mb-6 w-36' alt="Logo" />
           <p className='text-gray-500 leading-relaxed'>
             We provide high-quality products with modern design and
             excellent customer service. Your satisfaction is our priority.

@@ -355,6 +355,9 @@ import razorpay_logo from './razorpay_logo.png'
 import stripe_logo from './stripe_logo.png'
 import cross_icon from './cross_icon.png'
 import slider from  './slider.png'
+import easypaisa_logo from './easypaisa_logo.png'
+import jazzcash_logo from './jazzcash_logo.png'
+import sizeChart from './size-chart.png'
 
 export const assets = {
     logo1,
@@ -375,7 +378,10 @@ export const assets = {
     razorpay_logo,
     stripe_logo,
     cross_icon,
-    slider
+    slider,
+    easypaisa_logo,
+    jazzcash_logo,
+    sizeChart
 }
 
 export const products = [
@@ -645,7 +651,7 @@ export const products = [
     },
     {
         _id: "aaaaw",
-        name: "Women Fit Half Zip Sweatershirts",
+        name: "Women Fit Half Zip Sweater shirts",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 180,
         image: [p_img23,p_img23_1,p_img23_2,p_img23_3],
@@ -705,7 +711,7 @@ export const products = [
     },
     {
         _id: "aaabb",
-        name: "Man Chino Pants Bottom",
+        name: "Men Chino Pants Bottom",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 230,
         image: [p_img28,p_img28_1,p_img28_2,p_img28_3],
@@ -717,7 +723,7 @@ export const products = [
     },
     {
         _id: "aaabc",
-        name: "Man Chino Pants Bottom",
+        name: "Men Chino Pants Bottom",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 210,
         image: [p_img29,p_img29_1,p_img29_2,p_img29_3],
@@ -729,7 +735,7 @@ export const products = [
     },
     {
         _id: "aaabd",
-        name: "Man Chino Pants Bottom",
+        name: "Men Chino Pants Bottom",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 240,
         image: [p_img33,p_img33_1,p_img33_2],
@@ -741,7 +747,7 @@ export const products = [
     },
     {
         _id: "aaabe",
-        name: "Man Cargo Trouser Bottom",
+        name: "Men Cargo Trouser Bottom",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 220,
         image: [p_img30,p_img30_1,p_img30_2,p_img30_3],
@@ -753,7 +759,7 @@ export const products = [
     },
     {
         _id: "aaabf",
-        name: "Man Cargo Trouser Bottom",
+        name: "Men Cargo Trouser Bottom",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 250,
         image: [p_img31,p_img31_1,p_img31_2,p_img31_3],
@@ -765,7 +771,7 @@ export const products = [
     },
     {
         _id: "aaabg",
-        name: "Man Cargo Trouser Bottom",
+        name: "Men Cargo Trouser Bottom",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 230,
         image: [p_img32,p_img32_1,p_img32_2],
@@ -946,7 +952,7 @@ export const products = [
     
     {
         _id: "aaabv",
-        name: "Man Zip Fit Jacket",
+        name: "Men Zip Fit Jacket",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 330,
         image: [p_img48],
@@ -959,7 +965,7 @@ export const products = [
     
     {
         _id: "aaabw",
-        name: "Man Zip Fit Jacket",
+        name: "Men Zip Fit Jacket",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 330,
         image: [p_img49],

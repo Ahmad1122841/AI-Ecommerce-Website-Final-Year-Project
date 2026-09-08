@@ -4,7 +4,7 @@ import LatestCollection from '../components/LatestCollection'
 import BestSeller from '../components/BestSeller'
 import OurPolicy from '../components/OurPolicy'
 import NewsletterBox from '../components/NewsletterBox'
-import Chatbot from '../components/chatbot'
+import Chatbot from '../components/Chatbot'
 
 const Home = () => {
   return (

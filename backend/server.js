@@ -41,14 +41,22 @@ app.get("/", (req, res) => {
     })
 })
 
-// Export app for Vercel
-export default app
-
-// Run server locally
-if (process.env.VERCEL !== "1") {
+if (process.env.VERCEL !== "production") {
     const port = process.env.PORT || 4000
 
     app.listen(port, () => {
         console.log(`Server is running on http://localhost:${port}`)
     })
 }
+
+// Export app for Vercel
+export default app
+
+// Run server locally
+// if (process.env.VERCEL !== "1") {
+//     const port = process.env.PORT || 4000
+
+//     app.listen(port, () => {
+//         console.log(`Server is running on http://localhost:${port}`)
+//     })
+// }

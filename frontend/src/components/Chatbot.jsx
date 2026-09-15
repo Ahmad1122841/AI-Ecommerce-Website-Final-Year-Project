@@ -1,4 +1,5 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import "./Chatbot.css";
 
 const Chatbot = () => {
   const [message, setMessage] = useState("");
@@ -8,11 +9,12 @@ const Chatbot = () => {
   const [chat, setChat] = useState([
     {
       sender: "bot",
-      text: "Hi! I am the Wearwell AI Assistant. How can I help you today?",
+      text: "Hi! I’m the WearWell AI Assistant. How can I help you today?",
     },
   ]);
 
   const messagesEndRef = useRef(null);
+  const inputRef = useRef(null);
 
   const sendMessage = async () => {
     if (!message.trim() || isLoading) return;
@@ -21,7 +23,10 @@ const Chatbot = () => {
 
     const updatedChat = [
       ...chat,
-      { sender: "user", text: userMessage },
+      {
+        sender: "user",
+        text: userMessage,
+      },
     ];
 
     setChat(updatedChat);
@@ -41,6 +46,10 @@ const Chatbot = () => {
           }),
         }
       );
+
+      if (!res.ok) {
+        throw new Error("Server error");
+      }
 
       const data = await res.json();
 
@@ -75,301 +84,242 @@ const Chatbot = () => {
     });
   }, [chat, isLoading]);
 
-  const styles = {
-    container: {
-      position: "fixed",
-      bottom: "20px",
-      right: "20px",
-      zIndex: 1000,
-      fontFamily: "Arial, sans-serif",
-    },
-
-    chatBox: {
-      width: "480px",
-      height: "560px",
-      backgroundColor: "#fff",
-      borderRadius: "20px",
-      overflow: "hidden",
-      boxShadow: "0 20px 40px rgba(0,0,0,0.15)",
-      display: "flex",
-      flexDirection: "column",
-      marginBottom: "15px",
-      border: "1px solid #e5e7eb",
-    },
-
-    header: {
-      backgroundColor: "#0f172a",
-      color: "#fff",
-      padding: "16px 18px",
-      display: "flex",
-      justifyContent: "space-between",
-      alignItems: "center",
-    },
-
-    headerLeft: {
-      display: "flex",
-      alignItems: "center",
-      gap: "10px",
-    },
-
-    statusDot: {
-      width: "10px",
-      height: "10px",
-      borderRadius: "50%",
-      backgroundColor: "#22c55e",
-    },
-
-    titleContainer: {
-      display: "flex",
-      flexDirection: "column",
-    },
-
-    title: {
-      fontSize: "14px",
-      fontWeight: "bold",
-    },
-
-    subtitle: {
-      fontSize: "11px",
-      color: "#94a3b8",
-    },
-
-    closeBtn: {
-      cursor: "pointer",
-      fontSize: "22px",
-      color: "#cbd5e1",
-      border: "none",
-      background: "transparent",
-    },
-
-    messages: {
-      flex: 1,
-      overflowY: "auto",
-      backgroundColor: "#f8fafc",
-      padding: "15px",
-      display: "flex",
-      flexDirection: "column",
-      gap: "12px",
-    },
-
-    userWrapper: {
-      display: "flex",
-      justifyContent: "flex-end",
-    },
-
-    botWrapper: {
-      display: "flex",
-      justifyContent: "flex-start",
-    },
-
-    userMessage: {
-      backgroundColor: "#0f172a",
-      color: "#fff",
-      padding: "12px 15px",
-      borderRadius: "18px 18px 4px 18px",
-      maxWidth: "80%",
-      fontSize: "14px",
-      lineHeight: "1.5",
-      wordBreak: "break-word",
-    },
-
-    botMessage: {
-      backgroundColor: "#fff",
-      color: "#1e293b",
-      padding: "12px 15px",
-      borderRadius: "18px 18px 18px 4px",
-      maxWidth: "80%",
-      fontSize: "14px",
-      lineHeight: "1.5",
-      wordBreak: "break-word",
-      border: "1px solid #e2e8f0",
-    },
-
-    inputArea: {
-      display: "flex",
-      alignItems: "center",
-      gap: "8px",
-      padding: "12px",
-      borderTop: "1px solid #e5e7eb",
-      backgroundColor: "#fff",
-    },
-
-    input: {
-      flex: 1,
-      padding: "12px 14px",
-      borderRadius: "12px",
-      border: "1px solid #d1d5db",
-      outline: "none",
-      fontSize: "14px",
-    },
-
-    sendBtn: {
-      backgroundColor: "#0f172a",
-      color: "#fff",
-      border: "none",
-      borderRadius: "12px",
-      padding: "12px 16px",
-      cursor: "pointer",
-      fontWeight: "bold",
-    },
-
-    chatIcon: {
-      width: "60px",
-      height: "60px",
-      borderRadius: "50%",
-      backgroundColor: "#0f172a",
-      color: "#fff",
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      cursor: "pointer",
-      fontSize: "26px",
-      boxShadow: "0 10px 25px rgba(0,0,0,0.2)",
-    },
-
-    typing: {
-      backgroundColor: "#fff",
-      border: "1px solid #e2e8f0",
-      padding: "12px 15px",
-      borderRadius: "18px 18px 18px 4px",
-      width: "60px",
-      display: "flex",
-      gap: "5px",
-    },
-
-    dot: {
-      width: "8px",
-      height: "8px",
-      borderRadius: "50%",
-      backgroundColor: "#94a3b8",
-      animation: "bounce 1s infinite",
-    },
-  };
+  useEffect(() => {
+    if (isOpen) {
+      setTimeout(() => {
+        inputRef.current?.focus();
+      }, 200);
+    }
+  }, [isOpen]);
 
   return (
     <>
-      <style>
-        {`
-          @keyframes bounce {
-            0%,80%,100% {
-              transform: scale(0);
-            }
-            40% {
-              transform: scale(1);
-            }
-          }
-        `}
-      </style>
+      <div className="chatbot-container">
 
-      <div style={styles.container}>
+        {/* CHAT WINDOW */}
         {isOpen && (
-          <div style={styles.chatBox}>
-            {/* Header */}
-            <div style={styles.header}>
-              <div style={styles.headerLeft}>
-                <div style={styles.statusDot}></div>
+          <div className="chatbot-window">
 
-                <div style={styles.titleContainer}>
-                  <span style={styles.title}>
-                    Wearwell Support
-                  </span>
-                  <span style={styles.subtitle}>
-                    AI Assistant • Online
+            {/* HEADER */}
+            <div className="chatbot-header">
+
+              <div className="chatbot-header-left">
+
+                <div className="bot-avatar">
+                  <span>W</span>
+                  <div className="online-indicator"></div>
+                </div>
+
+                <div className="chatbot-header-info">
+                  <h3>WearWell Assistant</h3>
+                  <span>
+                    <span className="online-dot"></span>
+                    Online
                   </span>
                 </div>
+
               </div>
 
               <button
-                style={styles.closeBtn}
+                className="chatbot-close"
                 onClick={() => setIsOpen(false)}
+                aria-label="Close chatbot"
               >
                 ×
               </button>
+
             </div>
 
-            {/* Messages */}
-            <div style={styles.messages}>
+            {/* MESSAGES */}
+            <div className="chatbot-messages">
+
+              <div className="welcome-text">
+                <span>👋</span>
+                <div>
+                  <strong>Welcome to WearWell</strong>
+                  <p>
+                    Ask me about products, sizes, prices,
+                    shipping or returns.
+                  </p>
+                </div>
+              </div>
+
               {chat.map((msg, index) => (
                 <div
                   key={index}
-                  style={
+                  className={
                     msg.sender === "user"
-                      ? styles.userWrapper
-                      : styles.botWrapper
+                      ? "message-row user-row"
+                      : "message-row bot-row"
                   }
                 >
+
+                  {msg.sender === "bot" && (
+                    <div className="small-bot-avatar">
+                      W
+                    </div>
+                  )}
+
                   <div
-                    style={
+                    className={
                       msg.sender === "user"
-                        ? styles.userMessage
-                        : styles.botMessage
+                        ? "message user-message"
+                        : "message bot-message"
                     }
                   >
                     {msg.text}
                   </div>
+
                 </div>
               ))}
 
+              {/* TYPING */}
               {isLoading && (
-                <div style={styles.botWrapper}>
-                  <div style={styles.typing}>
-                    <span style={styles.dot}></span>
-                    <span
-                      style={{
-                        ...styles.dot,
-                        animationDelay: "0.2s",
-                      }}
-                    ></span>
-                    <span
-                      style={{
-                        ...styles.dot,
-                        animationDelay: "0.4s",
-                      }}
-                    ></span>
+                <div className="message-row bot-row">
+
+                  <div className="small-bot-avatar">
+                    W
                   </div>
+
+                  <div className="typing-message">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+
                 </div>
               )}
 
               <div ref={messagesEndRef}></div>
             </div>
 
-            {/* Input */}
-            <div style={styles.inputArea}>
-              <input
-                type="text"
-                value={message}
-                placeholder="Ask about products, sizes, shipping..."
-                onChange={(e) =>
-                  setMessage(e.target.value)
-                }
-                onKeyDown={(e) =>
-                  e.key === "Enter" && sendMessage()
-                }
-                disabled={isLoading}
-                style={styles.input}
-              />
+            {/* QUICK QUESTIONS */}
+            {!isLoading && chat.length === 1 && (
+              <div className="quick-questions">
+
+                <button
+                  onClick={() =>
+                    setMessage("What products do you have?")
+                  }
+                >
+                  👕 Products
+                </button>
+
+                <button
+                  onClick={() =>
+                    setMessage("What sizes are available?")
+                  }
+                >
+                  📏 Sizes
+                </button>
+
+                <button
+                  onClick={() =>
+                    setMessage("What is your shipping policy?")
+                  }
+                >
+                  🚚 Shipping
+                </button>
+
+              </div>
+            )}
+
+            {/* INPUT */}
+            <div className="chatbot-input-area">
+
+              <div className="chatbot-input-wrapper">
+
+                <input
+                  ref={inputRef}
+                  type="text"
+                  value={message}
+                  placeholder="Ask about products, sizes..."
+                  onChange={(e) => setMessage(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      sendMessage();
+                    }
+                  }}
+                  disabled={isLoading}
+                />
+
+                {message && (
+                  <button
+                    className="clear-input"
+                    onClick={() => setMessage("")}
+                  >
+                    ×
+                  </button>
+                )}
+
+              </div>
 
               <button
+                className="send-button"
                 onClick={sendMessage}
-                disabled={isLoading}
-                style={{
-                  ...styles.sendBtn,
-                  opacity: isLoading ? 0.7 : 1,
-                }}
+                disabled={isLoading || !message.trim()}
+                aria-label="Send message"
               >
-                Send
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                >
+                  <path
+                    d="M22 2L11 13"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M22 2L15 22L11 13L2 9L22 2Z"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
               </button>
+
             </div>
+
+            <div className="chatbot-footer">
+              Powered by WearWell AI
+            </div>
+
           </div>
         )}
 
-        {/* Floating Button */}
-        <div
-          style={styles.chatIcon}
+        {/* FLOATING BUTTON */}
+        <button
+          className={`chatbot-toggle ${
+            isOpen ? "chatbot-toggle-open" : ""
+          }`}
           onClick={() => setIsOpen(!isOpen)}
+          aria-label="Open chatbot"
         >
-          {isOpen ? "✕" : "💬"}
-        </div>
+          {isOpen ? (
+            <span className="close-icon">×</span>
+          ) : (
+            <svg
+              width="26"
+              height="26"
+              viewBox="0 0 24 24"
+              fill="none"
+            >
+              <path
+                d="M20 11.5C20 16.194 16.194 20 11.5 20C10.176 20 8.926 19.698 7.81 19.16L4 20L4.84 16.19C4.302 15.074 4 13.824 4 12.5C4 7.806 7.806 4 12.5 4C17.194 4 20 6.806 20 11.5Z"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          )}
+        </button>
+
       </div>
     </>
   );
